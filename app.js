@@ -4,6 +4,7 @@ require('dotenv').config();
 require('./config/redisClient'); // To initialize redis connection
 
 const leagueRoutes = require('./routes/leagueRoutes');
+const teamRoutes = require('./routes/teamRoutes');
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(express.json());
 
 // Routes
 app.use('/api/v1/leagues', leagueRoutes);
+app.use('/api/v1/teams', teamRoutes);
 
 // Health check route
 app.get('/', (req, res) => {

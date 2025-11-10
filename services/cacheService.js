@@ -1,7 +1,7 @@
 const redisClient = require('../config/redisClient');
 const { TTL } = require('../utils/constants');
 
-const getOrSetCache = async (key, cb, ttl = TTL.ONE_HOUR) => {
+const getOrSetCache = async (key, ttl = TTL.ONE_HOUR, cb) => {
   try {
     const data = await redisClient.get(key);
     if (data) {

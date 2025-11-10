@@ -40,6 +40,103 @@ const fetchLeagueDetailsById = async (leagueId) => {
   }
 };
 
+const fetchLeagueStandingsById = async (leagueId, season = '2023-2024') => {
+  const url = `${BASE_URL}/${apiKey}/lookuptable.php`;
+  console.log(`Fetching standings from TheSportsDB API: ${BASE_URL}/[API_KEY]/lookuptable.php?l=${leagueId}&s=${season}`);
+
+  try {
+    const response = await axios.get(url, {
+      params: {
+        l: leagueId,
+        s: season,
+      },
+    });
+
+    if (response.data && response.data.table === null) {
+      console.warn(`No standings found for league ID: ${leagueId} and season: ${season}. The API returned 'table: null'.`);
+      return null;
+    }
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching standings from TheSportsDB API:', error.message);
+    if (error.response) {
+      console.error('API Response Status:', error.response.status);
+      console.error('API Response Data:', error.response.data);
+    } else if (error.request) {
+      console.error('API Request Error:', error.request);
+    } else {
+      console.error('Axios Error:', error.message);
+    }
+    throw new Error('Failed to fetch standings data from TheSportsDB API');
+  }
+};
+
+const fetchTeamsByLeagueId = async (leagueId) => {
+  const url = `${BASE_URL}/${apiKey}/lookup_all_teams.php`;
+  console.log(`Fetching teams from TheSportsDB API: ${BASE_URL}/[API_KEY]/lookup_all_teams.php?id=${leagueId}`);
+
+  try {
+    const response = await axios.get(url, {
+      params: {
+        id: leagueId,
+      },
+    });
+
+    if (response.data && response.data.teams === null) {
+      console.warn(`No teams found for league ID: ${leagueId}. The API returned 'teams: null'.`);
+      return null;
+    }
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching teams from TheSportsDB API:', error.message);
+    if (error.response) {
+      console.error('API Response Status:', error.response.status);
+      console.error('API Response Data:', error.response.data);
+    } else if (error.request) {
+      console.error('API Request Error:', error.request);
+    } else {
+      console.error('Axios Error:', error.message);
+    }
+    throw new Error('Failed to fetch teams data from TheSportsDB API');
+  }
+};
+
+const fetchTeamDetailsById = async (teamId) => {
+  const url = `${BASE_URL}/${apiKey}/lookupteam.php`;
+  console.log(`Fetching team details from TheSportsDB API: ${BASE_URL}/[API_KEY]/lookupteam.php?id=${teamId}`);
+
+  try {
+    const response = await axios.get(url, {
+      params: {
+        id: teamId,
+      },
+    });
+
+    if (response.data && response.data.teams === null) {
+      console.warn(`No team found for ID: ${teamId}. The API returned 'teams: null'.`);
+      return null;
+    }
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching team details from TheSportsDB API:', error.message);
+    if (error.response) {
+      console.error('API Response Status:', error.response.status);
+      console.error('API Response Data:', error.response.data);
+    } else if (error.request) {
+      console.error('API Request Error:', error.request);
+    } else {
+      console.error('Axios Error:', error.message);
+    }
+    throw new Error('Failed to fetch team details data from TheSportsDB API');
+  }
+};
+
 module.exports = {
   fetchLeagueDetailsById,
+  fetchLeagueStandingsById,
+  fetchTeamsByLeagueId,
+  fetchTeamDetailsById,
 };
