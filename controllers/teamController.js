@@ -1,5 +1,8 @@
 const { getOrSetCache } = require("../services/cacheService");
-const { fetchTeamDetailsById } = require("../services/sportsDBService.js");
+const {
+  fetchTeamDetailsById,
+  fetchPlayersByTeamId,
+} = require("../services/sportsDBService.js");
 const { TTL } = require("../utils/constants");
 
 /**
@@ -37,6 +40,38 @@ const getTeamDetails = async (req, res) => {
   }
 };
 
+/**
+ * يجلب قائمة اللاعبين في فريق معين
+ */
+const getTeamPlayers = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!id) {
+      return res.status(400).json({ message: "Team ID is required" });
+    }
+
+    const cacheKey = `players:team:${id}`; // مثال: "players:team:133602"
+
+    // (قيد 10/دقيقة) - نستخدم TTL قصير
+    const data = await getOrSetCache(cacheKey, TTL.SHORT, () =>
+      fetchPlayersByTeamId(id)
+    );
+
+    if (!data) {
+      return res.status(404).json({ message: "Players not found for this team" });
+    }
+
+    res.status(200).json(data);
+  } catch (error) {
+    console.error(`Error in getTeamPlayers: ${error.message}`);
+    if (error.message.includes("not found")) {
+      return res.status(404).json({ message: error.message });
+    }
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
 module.exports = {
   getTeamDetails,
+  getTeamPlayers,
 };

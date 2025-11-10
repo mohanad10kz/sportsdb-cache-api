@@ -134,9 +134,73 @@ const fetchTeamDetailsById = async (teamId) => {
   }
 };
 
+const fetchPlayersByTeamId = async (teamId) => {
+  const url = `${BASE_URL}/${apiKey}/lookup_all_players.php`;
+  console.log(`Fetching players from TheSportsDB API: ${BASE_URL}/[API_KEY]/lookup_all_players.php?id=${teamId}`);
+
+  try {
+    const response = await axios.get(url, {
+      params: {
+        id: teamId,
+      },
+    });
+
+    if (response.data && response.data.player === null) {
+      console.warn(`No players found for team ID: ${teamId}. The API returned 'player: null'.`);
+      return null;
+    }
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching players from TheSportsDB API:', error.message);
+    if (error.response) {
+      console.error('API Response Status:', error.response.status);
+      console.error('API Response Data:', error.response.data);
+    } else if (error.request) {
+      console.error('API Request Error:', error.request);
+    } else {
+      console.error('Axios Error:', error.message);
+    }
+    throw new Error('Failed to fetch players data from TheSportsDB API');
+  }
+};
+
+const fetchPlayerDetailsById = async (playerId) => {
+  const url = `${BASE_URL}/${apiKey}/lookupplayer.php`;
+  console.log(`Fetching player details from TheSportsDB API: ${BASE_URL}/[API_KEY]/lookupplayer.php?id=${playerId}`);
+
+  try {
+    const response = await axios.get(url, {
+      params: {
+        id: playerId,
+      },
+    });
+
+    if (response.data && response.data.players === null) {
+      console.warn(`No player found for ID: ${playerId}. The API returned 'players: null'.`);
+      return null;
+    }
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching player details from TheSportsDB API:', error.message);
+    if (error.response) {
+      console.error('API Response Status:', error.response.status);
+      console.error('API Response Data:', error.response.data);
+    } else if (error.request) {
+      console.error('API Request Error:', error.request);
+    } else {
+      console.error('Axios Error:', error.message);
+    }
+    throw new Error('Failed to fetch player details data from TheSportsDB API');
+  }
+};
+
 module.exports = {
   fetchLeagueDetailsById,
   fetchLeagueStandingsById,
   fetchTeamsByLeagueId,
   fetchTeamDetailsById,
+  fetchPlayersByTeamId,
+  fetchPlayerDetailsById,
 };
