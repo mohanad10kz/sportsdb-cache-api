@@ -7,6 +7,7 @@ require("./config/redisClient"); // To initialize redis connection
 const leagueRoutes = require("./routes/leagueRoutes");
 const teamRoutes = require("./routes/teamRoutes");
 const playerRoutes = require("./routes/playerRoutes");
+const eventRoutes = require("./routes/eventRoutes"); // Import the new event routes
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use(express.json());
 app.use("/api/v1/leagues", leagueRoutes);
 app.use("/api/v1/teams", teamRoutes);
 app.use("/api/v1", playerRoutes);
+app.use("/api/v1/events", eventRoutes); // Use the new event routes
 
 // Health check route
 app.get("/", (req, res) => {
