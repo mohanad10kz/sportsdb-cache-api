@@ -495,6 +495,146 @@ const fetchPastLeagueEvents = async (leagueId) => {
   }
 };
 
+const fetchEventDetails = async (eventId) => {
+  console.log(`FETCHING from API: Details for event ${eventId}`);
+  try {
+    const url = `${BASE_URL}/${apiKey}/lookupevent.php`;
+
+    const response = await axios.get(url, {
+      params: { id: eventId }
+    });
+
+    if (response.data && response.data.events) {
+      return response.data;
+    } else {
+      return { events: null };
+    }
+  } catch (error) {
+    console.error(`Error fetching details for event ${eventId}:`, error.message);
+    if (error.response) {
+      console.error("API Response Status:", error.response.status);
+      console.error("API Response Data:", error.response.data);
+    } else if (error.request) {
+      console.error("API Request Error:", error.request);
+    } else {
+      console.error("Axios Error:", error.message);
+    }
+    throw new Error(`Failed to fetch details for event ${eventId}.`);
+  }
+};
+
+const fetchEventStats = async (eventId) => {
+  console.log(`FETCHING from API: Stats for event ${eventId}`);
+  try {
+    const url = `${BASE_URL}/${apiKey}/lookupeventstats.php`;
+
+    const response = await axios.get(url, {
+      params: { id: eventId }
+    });
+
+    if (response.data && response.data.eventstats) {
+      return response.data;
+    } else {
+      return { eventstats: null };
+    }
+  } catch (error) {
+    console.error(`Error fetching stats for event ${eventId}:`, error.message);
+    if (error.response) {
+      console.error("API Response Status:", error.response.status);
+      console.error("API Response Data:", error.response.data);
+    } else if (error.request) {
+      console.error("API Request Error:", error.request);
+    } else {
+      console.error("Axios Error:", error.message);
+    }
+    throw new Error(`Failed to fetch stats for event ${eventId}.`);
+  }
+};
+
+const fetchEventLineup = async (eventId) => {
+  console.log(`FETCHING from API: Lineup for event ${eventId}`);
+  try {
+    const url = `${BASE_URL}/${apiKey}/lookuplineup.php`;
+
+    const response = await axios.get(url, {
+      params: { id: eventId }
+    });
+
+    if (response.data && response.data.lineup) {
+      return response.data;
+    } else {
+      return { lineup: null };
+    }
+  } catch (error) {
+    console.error(`Error fetching lineup for event ${eventId}:`, error.message);
+    if (error.response) {
+      console.error("API Response Status:", error.response.status);
+      console.error("API Response Data:", error.response.data);
+    } else if (error.request) {
+      console.error("API Request Error:", error.request);
+    } else {
+      console.error("Axios Error:", error.message);
+    }
+    throw new Error(`Failed to fetch lineup for event ${eventId}.`);
+  }
+};
+
+const fetchEventTV = async (eventId) => {
+  console.log(`FETCHING from API: TV Broadcasters for event ${eventId}`);
+  try {
+    const url = `${BASE_URL}/${apiKey}/lookuptv.php`;
+
+    const response = await axios.get(url, {
+      params: { id: eventId }
+    });
+
+    if (response.data && response.data.tvevent) {
+      return response.data;
+    } else {
+      return { tvevent: null };
+    }
+  } catch (error) {
+    console.error(`Error fetching TV broadcasters for event ${eventId}:`, error.message);
+    if (error.response) {
+      console.error("API Response Status:", error.response.status);
+      console.error("API Response Data:", error.response.data);
+    } else if (error.request) {
+      console.error("API Request Error:", error.request);
+    } else {
+      console.error("Axios Error:", error.message);
+    }
+    throw new Error(`Failed to fetch TV broadcasters for event ${eventId}.`);
+  }
+};
+
+const fetchEventResults = async (eventId) => {
+  console.log(`FETCHING from API: Results for event ${eventId}`);
+  try {
+    const url = `${BASE_URL}/${apiKey}/eventresults.php`;
+
+    const response = await axios.get(url, {
+      params: { id: eventId }
+    });
+
+    if (response.data && response.data.results) {
+      return response.data;
+    } else {
+      return { results: null };
+    }
+  } catch (error) {
+    console.error(`Error fetching results for event ${eventId}:`, error.message);
+    if (error.response) {
+      console.error("API Response Status:", error.response.status);
+      console.error("API Response Data:", error.response.data);
+    } else if (error.request) {
+      console.error("API Request Error:", error.request);
+    } else {
+      console.error("Axios Error:", error.message);
+    }
+    throw new Error(`Failed to fetch results for event ${eventId}.`);
+  }
+};
+
 module.exports = {
   fetchLeagueDetailsById,
   fetchLeagueStandingsById,
@@ -510,4 +650,9 @@ module.exports = {
   fetchEventsByDay,
   fetchNextLeagueEvents,
   fetchPastLeagueEvents,
+  fetchEventDetails,
+  fetchEventStats,
+  fetchEventLineup,
+  fetchEventTV,
+  fetchEventResults,
 };

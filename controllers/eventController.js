@@ -89,8 +89,125 @@ const getPastLeagueEvents = async (req, res) => {
   }
 };
 
+const getEventDetails = async (req, res) => {
+  const { eventId } = req.params;
+  const cacheKey = `event:details:${eventId}`;
+
+  try {
+    const data = await cacheService.getOrSetCache(cacheKey, TTL.STRICT, () =>
+      sportsDBService.fetchEventDetails(eventId)
+    );
+
+    if (data.events === null) {
+      return res.status(404).json({ message: "No details found for this event." });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Error in getEventDetails:", error);
+    throw new Error(`Failed to fetch details for event ${eventId}.`);
+  }
+};
+
+const getEventStats = async (req, res) => {
+  const { eventId } = req.params;
+  const cacheKey = `event:stats:${eventId}`;
+
+  try {
+    const data = await cacheService.getOrSetCache(cacheKey, TTL.MEDIUM, () =>
+      sportsDBService.fetchEventStats(eventId)
+    );
+
+    if (data.eventstats === null) {
+      return res.status(404).json({ message: "No stats found for this event." });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Error in getEventStats:", error);
+    res.status(500).json({
+      message: "Failed to retrieve event stats",
+      error: error.message,
+    });
+  }
+};
+
+const getEventLineup = async (req, res) => {
+  const { eventId } = req.params;
+  const cacheKey = `event:lineup:${eventId}`;
+
+  try {
+    const data = await cacheService.getOrSetCache(cacheKey, TTL.MEDIUM, () =>
+      sportsDBService.fetchEventLineup(eventId)
+    );
+
+    if (data.lineup === null) {
+      return res.status(404).json({ message: "No lineup found for this event." });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Error in getEventLineup:", error);
+    res.status(500).json({
+      message: "Failed to retrieve event lineup",
+      error: error.message,
+    });
+  }
+};
+
+const getEventTV = async (req, res) => {
+  const { eventId } = req.params;
+  const cacheKey = `event:tv:${eventId}`;
+
+  try {
+    const data = await cacheService.getOrSetCache(cacheKey, TTL.MEDIUM, () =>
+      sportsDBService.fetchEventTV(eventId)
+    );
+
+    if (data.tvevent === null) {
+      return res.status(404).json({ message: "No TV broadcasters found for this event." });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Error in getEventTV:", error);
+    res.status(500).json({
+      message: "Failed to retrieve event TV broadcasters",
+      error: error.message,
+    });
+  }
+};
+
+const getEventResults = async (req, res) => {
+  const { eventId } = req.params;
+  const cacheKey = `event:results:${eventId}`;
+
+  try {
+    const data = await cacheService.getOrSetCache(cacheKey, TTL.MEDIUM, () =>
+      sportsDBService.fetchEventResults(eventId)
+    );
+
+    if (data.results === null) {
+      return res.status(404).json({ message: "No results found for this event." });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Error in getEventResults:", error);
+    res.status(500).json({
+      message: "Failed to retrieve event results",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   getEventsByDay,
   getNextLeagueEvents,
   getPastLeagueEvents,
+  getEventDetails,
+  getEventStats,
+  getEventLineup,
+  getEventTV,
+  getEventResults,
 };
