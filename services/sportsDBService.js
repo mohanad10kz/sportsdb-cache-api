@@ -472,6 +472,29 @@ const fetchNextLeagueEvents = async (leagueId) => {
   }
 };
 
+const fetchPastLeagueEvents = async (leagueId) => {
+  console.log(`FETCHING from API: Past events for league ${leagueId}`);
+  try {
+    const url = `${BASE_URL}/${apiKey}/eventspastleague.php`;
+
+    const response = await axios.get(url, {
+      params: { id: leagueId },
+    });
+
+    if (response.data && response.data.events) {
+      return response.data;
+    } else {
+      return { events: null };
+    }
+  } catch (error) {
+    console.error(
+      `Error fetching past events for league ${leagueId}:`,
+      error.message
+    );
+    throw new Error(`Failed to fetch past events for league ${leagueId}.`);
+  }
+};
+
 module.exports = {
   fetchLeagueDetailsById,
   fetchLeagueStandingsById,
@@ -486,4 +509,5 @@ module.exports = {
   fetchPlayerResultsById,
   fetchEventsByDay,
   fetchNextLeagueEvents,
+  fetchPastLeagueEvents,
 };

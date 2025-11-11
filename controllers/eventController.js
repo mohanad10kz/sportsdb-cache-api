@@ -66,7 +66,31 @@ const getNextLeagueEvents = async (req, res) => {
   }
 };
 
+const getPastLeagueEvents = async (req, res) => {
+  const { leagueId } = req.params;
+  const cacheKey = `events:past:${leagueId}`;
+
+  try {
+    const data = await cacheService.getOrSetCache(cacheKey, TTL.STRICT, () =>
+      sportsDBService.fetchPastLeagueEvents(leagueId)
+    );
+
+    if (data.events === null) {
+      return res.status(404).json({ message: "No past events found for this league." });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Error in getPastLeagueEvents:", error);
+    res.status(500).json({
+      message: "Failed to retrieve past league events",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   getEventsByDay,
   getNextLeagueEvents,
+  getPastLeagueEvents,
 };
